@@ -1,0 +1,34 @@
+export CC=icx
+export CXX=icpx
+export FC=ifx
+export F77=ifx
+export F90=ifx
+export MPIFC=mpiifx
+export MPIF77=mpiifx
+export MPIF90=mpiifx
+export MPICC=mpiicx
+export MPICXX=mpiicpx
+
+export I_MPI_CC=icx
+export I_MPI_CXX=icpx
+export I_MPI_F77=ifx
+export I_MPI_F90=ifx
+
+# COAWST Installation
+# Libraries should be installed (see Libraries Section)
+# clone COAWST Github
+git clone https://github.com/jcwarner-usgs/COAWST
+
+# 1. Install MCT LIbrary
+cd ${Installed COAWST dir}
+mkdir -p MCT-LIB
+cd COAWST/Lib/MCT
+export NETCDF=${Installed NETCDF dir}
+./configure --prefix=${MCT-LIB directory}
+
+# 2. Install SCRIP-COAWST
+cd ${Installed COAWST dir}/Lib/SCRIPT_COAWST
+# edit makefile (change compiler)
+vi makefile 
+export NETCDF=${Installed NETCDF dir}
+make
